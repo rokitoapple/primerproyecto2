@@ -1,0 +1,45 @@
+<div class="jbl-banner-img-wrapper">
+  <img [src]="banner.imagen" alt="Banner JBL" class="jbl-banner-img" />
+  <div class="jbl-banner-content">
+    <h1 style="font-family: Arial, Helvetica, sans-serif;">{{ banner.titulo }}</h1>
+    <p style="font-family: Arial, Helvetica, sans-serif;">{{ banner.descripcion }}</p>
+    <button class="btn-jbl" routerLink="/productos" style="font-family: Arial, Helvetica, sans-serif;">{{ banner.boton }}</button>
+  </div>
+</div>
+
+<div class="jbl-beneficios">
+  <h2 style="font-family: Arial, Helvetica, sans-serif;">¿Por qué comprar directo con JBL?</h2>
+  <ul>
+    <li style="font-family: Arial, Helvetica, sans-serif;">🚚 Envío Gratis</li>
+    <li style="font-family: Arial, Helvetica, sans-serif;">🛡 Garantía de Fábrica</li>
+    <li style="font-family: Arial, Helvetica, sans-serif;">💬 Soporte en línea gratuito</li>
+    <li style="font-family: Arial, Helvetica, sans-serif;">🎁 Más Beneficios</li>
+  </ul>
+</div>
+
+<div class="jbl-mas-vendidos">
+  <h2 class="jbl-section-title">Más vendidos</h2>
+</div>
+
+<div style="margin-bottom: 90px;" class="jbl-container">
+  <div class="jbl-container">
+    <ng-container *ngIf="Productos && Productos.length">
+      <ng-container *ngFor="let producto of Productos">
+        <div *ngIf="producto.disponibilidad" class="jbl-card">
+          <img [src]="producto.imagen" alt="{{ producto.nombre }}" class="jbl-img">
+          <h2 class="jbl-title" style="font-family: Arial, Helvetica, sans-serif;">{{ producto.nombre }}</h2>
+          <p class="jbl-desc" style="font-family: Arial, Helvetica, sans-serif;">{{ producto.descripcion }}</p>
+          <p class="jbl-price" style="font-family: Arial, Helvetica, sans-serif;">Precio: {{ producto.precio | currency }}</p>
+        <div class="jbl-btns">
+          <button type="button" class="btn-jbl" (click)="agregar(producto)">
+            <img src="https://cdn-icons-png.flaticon.com/128/15598/15598573.png" />
+          </button>
+          <button type="button" class="btn-jbl" (click)="agregarFav(producto)">
+            <img src="https://cdn-icons-png.flaticon.com/128/2961/2961957.png" />
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>
+</div>

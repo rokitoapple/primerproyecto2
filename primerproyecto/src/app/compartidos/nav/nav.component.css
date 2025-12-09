@@ -1,0 +1,71 @@
+/* LOGO */
+.logo-img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* ICONO HAMBURGUESA */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.7%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ENLACES DEL MENU */
+.nav-link {
+  position: relative;
+  font-size: 15px;
+  margin-right: 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: 0.3s;
+}
+
+/* EFECTO HOVER */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: black;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* MODO OSCURO */
+.dark-mode .header {
+  background-color: #111 !important;
+  border-color: #333;
+}
+
+.dark-mode .nav-link {
+  color: #eee !important;
+}
+
+.dark-mode .nav-link::after {
+  background-color: #ffbe0b;
+}
+
+.dark-mode .user-label {
+  color: #fff;
+}
+
+/* BOTONES */
+.btn-warning {
+  font-weight: bold;
+}
+
+.btn-outline-light {
+  font-weight: bold;
+  border-width: 2px;
+}
+
+/* Etiqueta usuario */
+.user-label {
+  font-weight: bold;
+  color: #333;
+}

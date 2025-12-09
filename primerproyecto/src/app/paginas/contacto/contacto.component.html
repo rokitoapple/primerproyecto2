@@ -1,0 +1,48 @@
+<div class="jbl-contacto">
+    <h2 class="jbl-section-title">
+      <i class="fas fa-phone-alt"></i> Contactanos
+    </h2>
+  
+    <div class="contacto-container">
+      <div class="mapa-y-formulario">
+        <!-- Mapa -->
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d532.9752535798425!2d-67.99665200239687!3d-38.93977771158786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x960a30fc4e6e3f69%3A0x70317cadb121a8a6!2sEspa%C3%B1a%20142%2C%20R8300%20Cipolletti%2C%20R%C3%ADo%20Negro!5e0!3m2!1ses!2sar!4v1753103933495!5m2!1ses!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+  
+        <!-- Formulario -->
+        <form [formGroup]="formularioContacto" (ngSubmit)="enviar()" class="formulario">
+          <label for="nombre">Nombre:</label>
+          <input type="text" placeholder="Tu nombre" formControlName="nombre" style="font-family: Arial, Helvetica, sans-serif;"/>
+          <div *ngIf="formularioContacto.get('nombre')?.invalid && formularioContacto.get('nombre')?.touched" class="error">
+            El nombre es obligatorio
+          </div>
+  
+          <label for="email">Email:</label>
+          <input type="email" placeholder="Tu correo electrónico" formControlName="email" style="font-family: Arial, Helvetica, sans-serif;" />
+          <div *ngIf="formularioContacto.get('email')?.invalid && formularioContacto.get('email')?.touched" class="error">
+            El correo es obligatorio
+          </div>
+  
+          <label for="mensaje">Mensaje:</label>
+          <textarea placeholder="Escribí tu mensaje..." formControlName="mensaje" style="font-family: Arial, Helvetica, sans-serif;"></textarea>
+          <div *ngIf="formularioContacto.get('mensaje')?.invalid && formularioContacto.get('mensaje')?.touched" class="error">
+            El mensaje es obligatorio
+          </div>
+  
+          <button type="submit" [disabled]="formularioContacto.invalid" class="btn-jbl">
+            <i class="fas fa-paper-plane"></i> Enviar
+          </button>
+  
+          <p *ngIf="formularioEnviado" class="success">¡Mensaje enviado correctamente!</p>
+        </form>
+      </div>
+  
+      <!-- Info de contacto -->
+      <div class="info-contacto">
+        <p><i class="fas fa-map-marker-alt"></i> España 142</p>
+        <p><i class="fas fa-envelope"></i>Cipolletti, Rio Negro</p>
+        <p><i class="fas fa-phone"></i> 299 - 659 - 9015</p>
+      </div>
+    </div>
+  </div>

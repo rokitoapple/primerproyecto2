@@ -1,0 +1,62 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-danger">Ofertas</h2>
+
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status"></div>
+    <p class="mt-3">Cargando ofertas...</p>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger text-center">{{ error }}</div>
+
+  <div class="row g-4 justify-content-center" *ngIf="!cargando && ofertas.length > 0">
+    <div *ngFor="let oferta of ofertas" class="col-sm-6 col-md-4 col-lg-3">
+      
+      <div class="card h-100 jbl-card">
+
+        <img
+          [src]="'http://localhost/api_proyecto/public/uploads/' + oferta.imagen"
+          class="jbl-img"
+          alt="{{ oferta.nombre }}"
+        />
+
+        <div class="card-body">
+          <h5 class="card-title text-danger">{{ oferta.nombre }}</h5> 
+          <p class="card-text text-muted">{{ oferta.descripcion }}</p>
+
+          <p class="mt-auto">
+            <span class="text-muted text-decoration-line-through me-2">
+              ${{ oferta.precio | number:'1.2-2' }}
+            </span>
+            <span class="fw-bold"> 
+              ${{ getPrecioConDescuento(oferta) | number:'1.2-2' }}
+            </span>
+          </p>
+
+          <div class="mt-3 jbl-btns-group">
+
+            <button
+              class="btn-jbl-primary"
+              (click)="agregarAlCarrito(oferta)"
+            >
+              <i class="bi bi-cart-plus"></i>
+            </button>
+
+            <button
+              class="btn-jbl-primary"
+              (click)="toggleFavorito(oferta)"
+            >
+              <i class="bi"
+                [ngClass]="favoritos.has(oferta.id) ? 'bi-heart-fill' : 'bi-heart'">
+              </i>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && ofertas.length === 0" class="alert alert-info text-center">
+    No hay productos en oferta actualmente.
+  </div>
+</div>

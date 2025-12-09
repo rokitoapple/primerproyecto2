@@ -1,0 +1,156 @@
+.jbl-banner-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.jbl-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.jbl-banner-content {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+  max-width: 600px;
+}
+
+.jbl-banner-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.jbl-banner-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn-jbl {
+  background-color: #e32219;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Sección beneficios */
+.jbl-beneficios {
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.jbl-beneficios h2 {
+  margin-bottom: 20px;
+}
+
+.jbl-beneficios ul {
+  list-style: none;
+  padding: 0;
+}
+
+.jbl-beneficios li {
+  margin-bottom: 10px;
+}
+
+:root {
+  --jbl-red: #e32219;
+  --jbl-gray: #f5f5f5;
+  --jbl-black: #111;
+  --jbl-border: #ddd;
+}
+
+.jbl-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+.jbl-card {
+  width: 270px;
+  background-color: #fff;
+  border: 1px solid var(--jbl-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jbl-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 18px rgba(0, 0, 0, 0.1);
+}
+
+.jbl-img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.jbl-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  text-align: center;
+}
+
+.jbl-desc {
+  font-size: 0.95rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.jbl-price {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--jbl-red);
+  margin-bottom: 15px;
+}
+
+.jbl-btns {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-jbl {
+  background-color: var(--jbl-red);
+  border: none;
+  border-radius: 999px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-jbl img {
+  width: 25px;
+  height: 25px;
+}
+
+.btn-jbl:hover {
+  background-color: #c31c15;
+}
+.jbl-mas-vendidos {
+  background-color: var(--jbl-gray);
+  padding: 40px 20px 20px;
+  text-align: center;
+}
+
+.jbl-section-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2rem;
+  color: var(--jbl-black);
+  margin-bottom: 10px;
+}

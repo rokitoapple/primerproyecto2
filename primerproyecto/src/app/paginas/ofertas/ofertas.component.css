@@ -1,0 +1,112 @@
+:root {
+  /* Variables de estilo inspiradas en JBL */
+  --jbl-red: #e32219;
+  --jbl-gray: #f5f5f5;
+  --jbl-black: #111;
+  --jbl-border: #ddd;
+}
+
+/* Contenedor principal para centrar y aplicar espaciado */
+.container {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Estilos de la tarjeta JBL adaptados */
+.jbl-card {
+  /* Usamos la clase card de Bootstrap, pero sobrescribimos el estilo */
+  background-color: #fff;
+  border: 1px solid var(--jbl-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* Para que el contenido interno se estire */
+}
+
+.jbl-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo de la imagen */
+.jbl-img {
+  width: 100%;
+  height: 220px; /* Adaptado de tu HTML actual */
+  object-fit: cover;
+  margin-bottom: 15px;
+  border-radius: 8px 8px 0 0; /* Suavizar las esquinas superiores si la imagen estuviera fuera del padding */
+}
+
+/* Estilos del cuerpo de la tarjeta */
+.card-body {
+  padding: 0; /* El padding se lo dimos al jbl-card */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrar texto */
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  color: var(--jbl-black);
+  text-align: center;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 10px;
+  flex-grow: 1; /* Permite que el texto ocupe espacio para que el precio quede abajo */
+}
+
+.fw-bold {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--jbl-red);
+  margin-bottom: 15px;
+}
+
+/* Estilos para los botones de acción */
+.jbl-btns-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%; /* Asegurarse de que ocupe todo el ancho disponible */
+}
+
+.btn-jbl-primary {
+  /* Botón Agregar al Carrito (similar al rojo JBL) */
+  background-color: var(--jbl-red);
+  border: none;
+  border-radius: 999px; /* Botón completamente redondeado */
+  padding: 8px 15px;
+  color: white;
+  font-size: 0.9rem;
+  transition: background-color 0.3s;
+  flex-grow: 1;
+}
+
+.btn-jbl-primary:hover {
+  background-color: #c31c15;
+}
+
+.btn-jbl-outline {
+  /* Botón Agregar a Favoritos (outline) */
+  background-color: transparent;
+  border: 2px solid var(--jbl-red);
+  border-radius: 999px;
+  padding: 8px 15px;
+  color: var(--jbl-red);
+  font-size: 0.9rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-jbl-outline:hover {
+  background-color: var(--jbl-red);
+  color: white;
+}

@@ -1,0 +1,61 @@
+/*  Modo oscuro aplicado a todo el body */
+.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+/*  Estilo del nav en modo oscuro */
+.dark-mode .navbar {
+  background-color: #333333 !important;
+}
+
+/*  Estilo de los enlaces del nav en modo oscuro */
+.dark-mode .nav-link {
+  color: #f0f0f0 !important;
+}
+
+/*  Estilo del boton que alterna entre modo claro y oscuro */
+.dark-mode .btn-outline-light {
+  border-color: #f0f0f0;
+  color: #f0f0f0;
+}
+
+/* Aaplicamos el color claro a los títulos y textos en toda la web */
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode p,
+.dark-mode a {
+  color: #f0f0f0 !important;
+}
+
+.whatsapp-float {
+    /* Posicionamiento */
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px; /* Distancia desde abajo */
+    right: 40px;  /* Distancia desde la derecha */
+    
+    /* Diseño */
+    background-color: #25d366; /* Verde de WhatsApp */
+    color: #FFF;
+    border-radius: 50px; /* Forma redonda */
+    text-align: center;
+    font-size: 30px;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    
+    /* Sombra y animación (opcional, pero mejora el aspecto) */
+    box-shadow: 2px 2px 3px #999;
+    transition: all 0.3s ease;
+}
+
+/* Estilo para el ícono dentro del botón */
+.whatsapp-float i {
+    margin-top: 15px; /* Centra el ícono verticalmente */
+}
+
+/* Efecto de hover */
+.whatsapp-float:hover {
+    background-color: #128c7e; /* Un verde más oscuro al pasar el ratón */
+}

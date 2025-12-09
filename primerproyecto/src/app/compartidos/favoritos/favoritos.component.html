@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Favoritos</h2>
+
+  <!-- Spinner de carga -->
+  <div *ngIf="cargandoFavoritos" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status"></div>
+    <p class="mt-3">Cargando favoritos...</p>
+  </div>
+
+  <!-- Listado de favoritos -->
+  <div *ngIf="!cargandoFavoritos && favoritos.length > 0" class="row">
+    <div class="col-md-4 mb-4" *ngFor="let item of favoritos">
+      <div class="card h-100 shadow-sm">
+
+        <!-- Imagen -->
+        <img *ngIf="item.imagen"
+             [src]="'http://localhost/api_proyecto/public/uploads/' + item.imagen"
+             class="card-img-top"
+             alt="{{ item.nombre }}">
+
+        <div class="card-body d-flex flex-column">
+          <!-- Nombre -->
+          <h5 class="card-title">{{ item.nombre }}</h5>
+
+          <!-- Precio -->
+          <div class="precio">
+            Precio: ${{ getPrecioMostrar(item) | number:'1.2-2' }}
+          </div>
+
+          <!-- Botones -->
+          <div class="mt-auto">
+            <button class="btn btn-sm btn-outline-danger me-2"
+                    (click)="eliminar(item.id)">
+              Eliminar
+            </button>
+
+            <button class="btn btn-sm btn-primary"
+                    (click)="agregarAlCarrito(item)">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cartel único si no hay favoritos -->
+  <div *ngIf="!cargandoFavoritos && favoritos.length === 0" class="text-center mt-4">
+    <div *ngIf="errorFavoritos; else sinFavoritos" class="alert alert-danger">
+      {{ errorFavoritos }}
+    </div>
+    <ng-template #sinFavoritos>
+      <div class="alert alert-info">
+        No tienes productos en favoritos.
+      </div>
+    </ng-template>
+  </div>
+</div>
